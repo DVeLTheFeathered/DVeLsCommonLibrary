@@ -1,11 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Reflection.Emit;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace DVeLsCommonLibrary.UserInterface.HarmonyPatches.StatsReportUtility
+namespace DVeLsCommonLibrary.Features.UserInterface.HarmonyPatches.StatsReportUtilityPatches
 {
     [HarmonyPatchCategory(nameof(DCLFeature.CustomDrawStat))]
     [HarmonyPatch(typeof(RimWorld.StatsReportUtility), "DrawStatsWorker")]
@@ -43,7 +44,7 @@ namespace DVeLsCommonLibrary.UserInterface.HarmonyPatches.StatsReportUtility
                 CodeMatch.Calls(() => default(StatDrawEntry).GetExplanationText(default)),
                 CodeMatch.IsStloc()
                 );
-            codeMatcher.ThrowIfInvalid("DrawStatsWorkerPatch could not find explanationText");
+            codeMatcher.ThrowIfInvalid($"{nameof(DrawStatsWorkerPatch)} could not find explanationText");
             LocalBuilder explanationText = codeMatcher.Instruction.operand as LocalBuilder;
             codeMatcher.Advance(-2);
             LocalBuilder statRequest = codeMatcher.Instruction.operand as LocalBuilder;
@@ -61,7 +62,7 @@ namespace DVeLsCommonLibrary.UserInterface.HarmonyPatches.StatsReportUtility
                 CodeMatch.IsLdloc(explanationText),
                 CodeMatch.Calls(() => Widgets.Label(default(Rect), (string)null/*default(string)*/))
                 );
-            codeMatcher.ThrowIfInvalid("DrawStatsWorkerPatch could not find rect4");
+            codeMatcher.ThrowIfInvalid($"{nameof(DrawStatsWorkerPatch)} could not find rect4");
             LocalBuilder rect4 = codeMatcher.Instruction.operand as LocalBuilder;
 
             /*
@@ -133,7 +134,7 @@ namespace DVeLsCommonLibrary.UserInterface.HarmonyPatches.StatsReportUtility
 
 
         /// <returns>Returns height in pixels of the custom drawing</returns>
-        public static float CustomDrawStats(Rect rect, StatDrawEntry statDrawEntry, StatRequest request)
+        private static float CustomDrawStats(Rect rect, StatDrawEntry statDrawEntry, StatRequest request)
         {
             if (statDrawEntry?.stat?.Worker is not ICustomDrawStat worker) return 0;
             return worker.CustomDraw(rect, request);

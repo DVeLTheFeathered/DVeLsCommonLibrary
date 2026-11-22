@@ -42,15 +42,10 @@
 	<ItemGroup>
 		<None Update="1.6\**\*" CopyToOutputDirectory="PreserveNewest" TargetPath="..\%(Identity)" />
 		<None Update="About\**\*" CopyToOutputDirectory="PreserveNewest" TargetPath="..\%(Identity)" />
-		<None Update="Defs\**\*" CopyToOutputDirectory="PreserveNewest" TargetPath="..\%(Identity)" />
 		<None Update="Languages\**\*" CopyToOutputDirectory="PreserveNewest" TargetPath="..\%(Identity)" />
 		<None Update="Patches\**\*" CopyToOutputDirectory="PreserveNewest" TargetPath="..\%(Identity)" />
 		<None Update="Textures\**\*" CopyToOutputDirectory="PreserveNewest" TargetPath="..\%(Identity)" />
 		<None Update="LoadFolders.xml" CopyToOutputDirectory="PreserveNewest" TargetPath="..\%(Identity)" />
-	</ItemGroup>
-
-	<ItemGroup>
-	  <Folder Include="Source\ConditionalResearch\" />
 	</ItemGroup>
 
 </Project>

@@ -4,7 +4,7 @@ using LudeonTK;
 using UnityEngine;
 using Verse;
 
-namespace DVeLsCommonLibrary.UserInterface
+namespace DVeLsCommonLibrary.Features.UserInterface
 {
     public static class Drawing
     {

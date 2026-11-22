@@ -1,11 +1,8 @@
 ﻿using System;
-using System.Reflection.Emit;
-using System.Runtime.CompilerServices;
 using UnityEngine;
 using Verse;
-using static System.Net.Mime.MediaTypeNames;
 
-namespace DVeLsCommonLibrary.UserInterface
+namespace DVeLsCommonLibrary.Features.UserInterface
 {
     public static class Listing_StandardExtensions
     {

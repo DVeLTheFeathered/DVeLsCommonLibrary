@@ -1,7 +1,7 @@
 ﻿using RimWorld;
 using UnityEngine;
 
-namespace DVeLsCommonLibrary.UserInterface
+namespace DVeLsCommonLibrary.Features.UserInterface
 {
     public interface ICustomDrawStat
     {

@@ -7,10 +7,9 @@
         /// </summary>
         CustomDrawStat,
         /// <summary>
-        /// Expands list of available options for research conditions in general.
-        /// Adds options to pawn-specific conditions
+        /// Enables adding custom research conditions to research projects.
         /// </summary>
-        ConditionalResearch,
+        AdditionalResearchConditions,
 
     }
 }
