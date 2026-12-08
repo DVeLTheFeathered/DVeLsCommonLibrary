@@ -11,9 +11,7 @@ namespace DVeLsCommonLibrary.Features.AdditionalResearchConditions.HarmonyPatche
         [HarmonyPostfix]
         public static void AddConditionalResearchCheck(ref bool __result, ResearchProjectDef __instance)
         {
-            var arc = __instance.GetModExtension<AdditionalResearchConditionsDefModExtension>();
-            if (arc is null) return;
-            __result = __result && arc.conditions.All(cond => cond.IsMet());
+            __result = __result && __instance.AdditionalConditionsMet();
         }
     }
 }

@@ -87,8 +87,8 @@ namespace DVeLsCommonLibrary.Features.AdditionalResearchConditions.HarmonyPatche
         /// <returns>Returns height in pixels of the custom drawing</returns>
         private static float DrawAdditionalConditions(ResearchProjectDef project, Rect rect)
         {
-            var arc = project?.GetModExtension<AdditionalResearchConditionsDefModExtension>();
-            if (arc is null) return 0;
+            List<ResearchConditionDef> conditions = project.AdditionalConditions();
+            if (!conditions.Any()) return 0;
 
             float height = 0;
             header ??= "ResearchConditionsHeader".Translate();
@@ -100,7 +100,7 @@ namespace DVeLsCommonLibrary.Features.AdditionalResearchConditions.HarmonyPatche
             // This color stuff... Not my choice, that's how vanilla handles it.
             // Colors from different sources, changing GUI on the fly, TaggedString.Colorize() not working. And all of it is private, so I can't reuse it...
             Color color = GUI.color;
-            foreach (var condition in arc.conditions)
+            foreach (var condition in conditions)
             {
                 string s = condition.Description() + ": " + condition.CurrentStatus();
                 rect.height = Text.CalcHeight(s, rect.width);

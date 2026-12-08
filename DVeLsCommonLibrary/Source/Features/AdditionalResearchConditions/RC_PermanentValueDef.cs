@@ -1,4 +1,6 @@
-﻿namespace DVeLsCommonLibrary.Features.AdditionalResearchConditions
+﻿using Verse;
+
+namespace DVeLsCommonLibrary.Features.AdditionalResearchConditions
 {
     public class RC_PermanentValueDef : ResearchConditionDef
     {

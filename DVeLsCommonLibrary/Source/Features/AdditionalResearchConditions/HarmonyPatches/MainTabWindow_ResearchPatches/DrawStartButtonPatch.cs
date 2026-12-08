@@ -22,8 +22,8 @@ namespace DVeLsCommonLibrary.Features.AdditionalResearchConditions.HarmonyPatche
             // Vanilla does series of 
             // if (!condition) modify locked reasons
             // We add method call after AnalyzedThingsRequirementsMet:
-            // if (!AnalyzedThingsRequirementsMet) stuff
-            // ProcessConditions(curResearch, lockedReasons)
+            // if (!AnalyzedThingsRequirementsMet) stuff;
+            // ProcessConditions(curResearch, lockedReasons);
 
             // Search for AnalyzedThingsRequirementsMet branch and retarget it to our new code block
             //IL_01ec: callvirt instance bool Verse.ResearchProjectDef::get_AnalyzedThingsRequirementsMet()
@@ -55,8 +55,7 @@ namespace DVeLsCommonLibrary.Features.AdditionalResearchConditions.HarmonyPatche
         /// <param name="lockedReasons">Original lockedReasons of MainTabWindow_Research</param>
         public static void ProcessConditions(ResearchProjectDef curResearch, List<string> lockedReasons)
         {
-            List<ResearchConditionDef> conds = curResearch?.GetModExtension<AdditionalResearchConditionsDefModExtension>()?.conditions ?? [];
-            lockedReasons.AddRange(conds.Where(x=>!x.IsMet()).Select(x=>x.LockedMessage()));
+            lockedReasons.AddRange(curResearch.AdditionalConditions().Where(x=>!x.IsMet()).Select(x=>x.LockedMessage()));
         }
 
     }

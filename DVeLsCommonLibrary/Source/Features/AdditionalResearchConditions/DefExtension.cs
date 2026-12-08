@@ -3,7 +3,7 @@ using Verse;
 
 namespace DVeLsCommonLibrary.Features.AdditionalResearchConditions
 {
-    public class AdditionalResearchConditionsDefModExtension : DefModExtension
+    public class DefExtension : DefModExtension
     {
         public List<ResearchConditionDef> conditions = new List<ResearchConditionDef>();
     }

@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<ResearchConditionsHeader>Дополнительные условия:</ResearchConditionsHeader>
+	<DefaultResearchLockedMessage>Дополнительные условия не выполнены</DefaultResearchLockedMessage>
+	<CantStudyNoProject>Исследование не выбрано</CantStudyNoProject>
+	<CantStudyConditionsNotMet>Условия для исследования не выполнены</CantStudyConditionsNotMet>
+	<AlertResearchConditionsNotMetLabel>Исследование прервано</AlertResearchConditionsNotMetLabel>
+	<AlertResearchConditionsNotMetExplanation>У некоторых из выбранных исследований не выполнены дополнительные условия. Колонисты не могут их продолжить. Постарайтесь выполнить условия или выберите другое исследование</AlertResearchConditionsNotMetExplanation>
+</LanguageData>

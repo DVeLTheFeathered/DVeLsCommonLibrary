@@ -3,11 +3,11 @@
     public enum DCLFeature
     {
         /// <summary>
-        /// Enables custom drawing in Stat before standard Description
+        /// Enables custom drawing in Stat before standard Description by implementing ICustomDrawStat
         /// </summary>
         CustomDrawStat,
         /// <summary>
-        /// Enables adding custom research conditions to research projects.
+        /// Enables adding custom research conditions to research projects by using new ResearchConditionDef
         /// </summary>
         AdditionalResearchConditions,
 

@@ -3,19 +3,19 @@ using Verse;
 
 namespace DVeLsCommonLibrary.Features.AdditionalResearchConditions
 {
-    public class ResearchConditionDef : Def
+    public abstract class ResearchConditionDef : Def
     {
-        private string lockedMessage = null;
-        public virtual bool IsMet() => true;
+        protected string lockedMessage = null;
+        public abstract bool IsMet();
         public virtual string CurrentStatus() => IsMet().ToString();
         public virtual string LockedMessage() => lockedMessage ??= "DefaultResearchLockedMessage".Translate();
-
         public virtual string Description() => description ??= $"{defName}";
-        
         public override IEnumerable<string> ConfigErrors()
         {
             foreach (var s in base.ConfigErrors()) yield return s;
-            if (description is null) yield return "Research condition missing description";
+            if (description.NullOrEmpty()) yield return $"Research condition {defName} is missing description";
         }
+
+
     }
 }
