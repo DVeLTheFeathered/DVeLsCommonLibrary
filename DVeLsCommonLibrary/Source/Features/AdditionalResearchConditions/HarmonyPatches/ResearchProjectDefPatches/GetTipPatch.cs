@@ -8,7 +8,7 @@ using Verse;
 
 namespace DVeLsCommonLibrary.Features.AdditionalResearchConditions.HarmonyPatches.ResearchProjectDefPatches
 {
-    [HarmonyPatchCategory(nameof(DCLFeature.AdditionalResearchConditions))]
+    [HarmonyPatchCategory(nameof(DCLFeatureId.AdditionalResearchConditions))]
     [HarmonyPatch(typeof(ResearchProjectDef), nameof(ResearchProjectDef.GetTip))]
     public static class GetTipPatch
     {

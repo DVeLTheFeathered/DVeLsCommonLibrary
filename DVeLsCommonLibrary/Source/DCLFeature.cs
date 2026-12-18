@@ -1,15 +1,21 @@
-﻿namespace DVeLsCommonLibrary
-{
-    public enum DCLFeature
-    {
-        /// <summary>
-        /// Enables custom drawing in Stat before standard Description by implementing ICustomDrawStat
-        /// </summary>
-        CustomDrawStat,
-        /// <summary>
-        /// Enables adding custom research conditions to research projects by using new ResearchConditionDef
-        /// </summary>
-        AdditionalResearchConditions,
+﻿using System.Collections.Generic;
 
+namespace DVeLsCommonLibrary
+{
+    internal abstract class DCLFeature
+    {
+        internal virtual DCLFeatureId Id => DCLFeatureId.Unspecified;
+        internal virtual List<string> RequiredHarmonyPatchCategories => new List<string> {};
+        internal virtual List<System.Type> RequiredAlerts => new List<System.Type> {};
+
+        public virtual bool HasOptions => false;
+
+        /// <returns>returns height in pixels</returns>
+        public virtual int DrawOptions()
+        {
+            return 0;
+        }
+
+        
     }
 }

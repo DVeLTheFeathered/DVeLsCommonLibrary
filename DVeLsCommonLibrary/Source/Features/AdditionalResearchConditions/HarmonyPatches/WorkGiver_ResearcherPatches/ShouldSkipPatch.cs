@@ -4,7 +4,7 @@ using Verse;
 
 namespace DVeLsCommonLibrary.Features.AdditionalResearchConditions.HarmonyPatches.WorkGiver_ResearcherPatches
 {
-    [HarmonyPatchCategory(nameof(DCLFeature.AdditionalResearchConditions))]
+    [HarmonyPatchCategory(nameof(DCLFeatureId.AdditionalResearchConditions))]
     [HarmonyPatch(typeof(WorkGiver_Researcher), nameof(WorkGiver_Researcher.ShouldSkip))]
     public static class ShouldSkipPatch
     {

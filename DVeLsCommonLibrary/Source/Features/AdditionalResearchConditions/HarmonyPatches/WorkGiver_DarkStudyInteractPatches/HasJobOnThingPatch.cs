@@ -6,7 +6,7 @@ using Verse.AI;
 
 namespace DVeLsCommonLibrary.Features.AdditionalResearchConditions.HarmonyPatches.WorkGiver_DarkStudyInteractPatches
 {
-    [HarmonyPatchCategory(nameof(DCLFeature.AdditionalResearchConditions))]
+    [HarmonyPatchCategory(nameof(DCLFeatureId.AdditionalResearchConditions))]
     [HarmonyPatch(typeof(WorkGiver_DarkStudyInteract), nameof(WorkGiver_DarkStudyInteract.HasJobOnThing))]
     public static class HasJobOnThingPatch
     {

@@ -5,5 +5,5 @@
 	<CantStudyNoProject>No project selected</CantStudyNoProject>
 	<CantStudyConditionsNotMet>Research conditions not met</CantStudyConditionsNotMet>
 	<AlertResearchConditionsNotMetLabel>Research interrupted</AlertResearchConditionsNotMetLabel>
-	<AlertResearchConditionsNotMetExplanation>Some of the selected research projects have additional research conditions that are not currently met. Colonists will not be able to advance this projects. Try to fulfill the conditions or consider changing the project</AlertResearchConditionsNotMetExplanation>
+	<AlertResearchConditionsNotMetExplanation>Some of the selected research projects have additional conditions that are not currently met. Colonists will not be able to advance this projects. Try to fulfill the conditions or consider changing the project</AlertResearchConditionsNotMetExplanation>
 </LanguageData>

@@ -9,7 +9,7 @@ using Verse;
 
 namespace DVeLsCommonLibrary.Features.AdditionalResearchConditions.HarmonyPatches.MainTabWindow_ResearchPatches
 {
-    [HarmonyPatchCategory(nameof(DCLFeature.AdditionalResearchConditions))]
+    [HarmonyPatchCategory(nameof(DCLFeatureId.AdditionalResearchConditions))]
     [HarmonyPatch(typeof(MainTabWindow_Research), "DrawStartButton")]
     
     public static class DrawStartButtonPatch

@@ -1,14 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Reflection.Emit;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace DVeLsCommonLibrary.Features.UserInterface.HarmonyPatches.StatsReportUtilityPatches
+namespace DVeLsCommonLibrary.Features.CustomDrawStat.HarmonyPatches.StatsReportUtilityPatches
 {
-    [HarmonyPatchCategory(nameof(DCLFeature.CustomDrawStat))]
+    [HarmonyPatchCategory(nameof(DCLFeatureId.CustomDrawStat))]
     [HarmonyPatch(typeof(RimWorld.StatsReportUtility), "DrawStatsWorker")]
     public static class DrawStatsWorkerPatch
     {

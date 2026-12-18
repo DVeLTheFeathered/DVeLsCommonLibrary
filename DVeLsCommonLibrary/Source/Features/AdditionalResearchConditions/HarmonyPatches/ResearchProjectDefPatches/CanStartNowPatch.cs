@@ -4,7 +4,7 @@ using Verse;
 
 namespace DVeLsCommonLibrary.Features.AdditionalResearchConditions.HarmonyPatches.ResearchProjectDefPatches
 {
-    [HarmonyPatchCategory(nameof(DCLFeature.AdditionalResearchConditions))]
+    [HarmonyPatchCategory(nameof(DCLFeatureId.AdditionalResearchConditions))]
     [HarmonyPatch(typeof(ResearchProjectDef), nameof(ResearchProjectDef.CanStartNow), MethodType.Getter)]
     public static class CanStartNowPatch
     {

@@ -2,12 +2,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using DVeLsCommonLibrary.Internal;
 using Verse;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace DVeLsCommonLibrary.Features.AdditionalResearchConditions
 {
-    public class Alert_ResearchConditions : Alert
+    public class Alert_ResearchConditions : Alert_DCL
     {
         public Alert_ResearchConditions()
         {

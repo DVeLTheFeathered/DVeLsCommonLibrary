@@ -2,7 +2,7 @@
 using UnityEngine;
 using Verse;
 
-namespace DVeLsCommonLibrary.Features.UserInterface
+namespace DVeLsCommonLibrary.Internal.UserInterface
 {
     public static class Listing_StandardExtensions
     {

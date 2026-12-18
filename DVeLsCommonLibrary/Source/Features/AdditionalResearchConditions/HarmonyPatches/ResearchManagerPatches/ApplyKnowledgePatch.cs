@@ -10,7 +10,7 @@ using Verse;
 
 namespace DVeLsCommonLibrary.Features.AdditionalResearchConditions.HarmonyPatches.ResearchManagerPatches
 {
-    [HarmonyPatchCategory(nameof(DCLFeature.AdditionalResearchConditions))]
+    [HarmonyPatchCategory(nameof(DCLFeatureId.AdditionalResearchConditions))]
     [HarmonyPatch(typeof(ResearchManager), nameof(ResearchManager.ApplyKnowledge), typeof(KnowledgeCategoryDef), typeof(float))]
     public static class ApplyKnowledgePatch
     {
