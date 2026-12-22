@@ -2,6 +2,7 @@
 using HarmonyLib;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Verse;
 
 namespace DVeLsCommonLibrary
@@ -27,6 +28,13 @@ namespace DVeLsCommonLibrary
                         if (!alreadyAppliedCategories.Contains(category)) {
                             alreadyAppliedCategories.Add(category);
                             harmony.PatchCategory(assembly, category);
+                        }
+                    }
+                    foreach (KeyValuePair<string,string> compatPair in feature.CompatibilityPatches) {
+                        if (LoadedModManager.RunningModsListForReading.Any(pack => pack.PackageIdPlayerFacing == compatPair.Key)
+                            && !alreadyAppliedCategories.Contains(compatPair.Value)) {
+                            alreadyAppliedCategories.Add(compatPair.Value);
+                            harmony.PatchCategory(assembly, compatPair.Value);
                         }
                     }
                 }

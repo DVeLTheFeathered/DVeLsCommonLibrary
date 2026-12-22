@@ -6,4 +6,6 @@
 	<CantStudyConditionsNotMet>Условия для исследования не выполнены</CantStudyConditionsNotMet>
 	<AlertResearchConditionsNotMetLabel>Исследование прервано</AlertResearchConditionsNotMetLabel>
 	<AlertResearchConditionsNotMetExplanation>У некоторых из выбранных исследований не выполнены дополнительные условия. Колонисты не могут их продолжить. Постарайтесь выполнить условия или выберите другое исследование</AlertResearchConditionsNotMetExplanation>
+	<ResearchReinventedLockedReasonPrerequisitesNotMet>Условия не выполнены</ResearchReinventedLockedReasonPrerequisitesNotMet>
+	<ResearchReinventedLockedReasonPrerequisitesNotMet_compact>Условия</ResearchReinventedLockedReasonPrerequisitesNotMet_compact>
 </LanguageData>
