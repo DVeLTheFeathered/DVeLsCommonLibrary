@@ -8,10 +8,7 @@ namespace DVeLsCommonLibrary
         internal virtual DCLFeatureId Id => DCLFeatureId.Unspecified;
         internal virtual List<string> RequiredHarmonyPatchCategories => [];
         internal virtual List<System.Type> RequiredAlerts => [];
-        internal virtual List<string> RequiresCompatibility => [];
-        /// <summary>
-        /// (ModContentPack.PackageIdPlayerFacing, HarmonyPatchCategory)
-        /// </summary>
+        /// <summary>(ModContentPack.PackageIdPlayerFacing, HarmonyPatchCategory)</summary>
         internal virtual Dictionary<string, string> CompatibilityPatches => [];
 
 

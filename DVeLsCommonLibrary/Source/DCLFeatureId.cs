@@ -11,6 +11,5 @@
         /// Enables adding custom research conditions to research projects by using ResearchConditionDef
         /// </summary>
         AdditionalResearchConditions,
-
     }
 }

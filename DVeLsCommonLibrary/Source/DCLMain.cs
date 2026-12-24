@@ -1,8 +1,5 @@
-﻿using DVeLsCommonLibrary.Internal;
-using HarmonyLib;
+﻿using HarmonyLib;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using Verse;
 
 namespace DVeLsCommonLibrary
@@ -21,28 +18,14 @@ namespace DVeLsCommonLibrary
             if (Harmony.HasAnyPatches("DVeL.CommonLibrary")) return;
             var harmony = new Harmony("DVeL.CommonLibrary");
             var assembly = typeof(DCLMain).Assembly;
-            List<string> alreadyAppliedCategories = [];
-            foreach (DCLFeature feature in DCLFeatureManager.requestedFeatures) {
+            foreach (string category in DCLFeatureManager.requiredHarmonyPatchCategories) {
                 try {
-                    foreach (string category in feature.RequiredHarmonyPatchCategories) {
-                        if (!alreadyAppliedCategories.Contains(category)) {
-                            alreadyAppliedCategories.Add(category);
-                            harmony.PatchCategory(assembly, category);
-                        }
-                    }
-                    foreach (KeyValuePair<string,string> compatPair in feature.CompatibilityPatches) {
-                        if (LoadedModManager.RunningModsListForReading.Any(pack => pack.PackageIdPlayerFacing == compatPair.Key)
-                            && !alreadyAppliedCategories.Contains(compatPair.Value)) {
-                            alreadyAppliedCategories.Add(compatPair.Value);
-                            harmony.PatchCategory(assembly, compatPair.Value);
-                        }
-                    }
+                    harmony.PatchCategory(assembly, category);
                 }
                 catch (Exception e) {
-                    Log.Error($"DVeL.CommonLibrary. Applying Harmony patches for {feature.Id} failed with exception.\r\nPossible reasons: Rimworld update or mod conflict\r\n{e}");
+                    Log.Error($"DVeL.CommonLibrary. Applying Harmony patches category {category} failed with exception.\r\nPossible reasons: Rimworld update or mod conflict\r\n{e}");
                     throw;
                 }
-                Log.Message($"DVeL.CommonLibrary. Successfully applied Harmony patches for {feature.Id}");
             }
         }
     }
